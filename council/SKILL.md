@@ -6,9 +6,9 @@ description: Trigger this if the user says 'council'.
 # Council
 
 Adapted from t3dotgg/tstack's `council` skill. Upstream uses three providers;
-this version defaults to two (Claude and OpenAI) because only those are
-enabled here. When a third provider is turned on, name it as a member in the
-request or in CLAUDE.md.
+this version uses Claude and OpenAI because only those are enabled here, with
+two OpenAI members (Sol and Astra). When another provider is turned on, name
+it as a member in the request or in CLAUDE.md.
 
 Before an audit, address outstanding PR comments, fix known issues, and run
 relevant checks. Give council the updated implementation; do not defer known
@@ -16,9 +16,12 @@ fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
 Bring in delegates to help with the user's request, usually for review or
-feedback. Use one strong model from each provider, at high reasoning effort.
-If the user's instructions name council members, use those. Otherwise use two
-members: the latest Claude Opus and the latest GPT Sol.
+feedback. If the user's instructions name council members, use those.
+Otherwise use three members:
+
+- the latest Claude Opus, at high reasoning effort
+- the latest GPT Sol, at high reasoning effort
+- the latest GPT Astra, at medium reasoning effort
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -53,6 +56,7 @@ Rounds: 2
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
+| GPT Astra | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.

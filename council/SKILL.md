@@ -1,6 +1,6 @@
 ---
 name: council
-description: Trigger this if the user says 'council'.
+description: Convene independent reviewers only when the user explicitly asks to run council or requests a council review. A mention or question about the skill does not authorize delegation.
 ---
 
 # Council
@@ -10,7 +10,10 @@ this version uses Claude and OpenAI because only those are enabled here, with
 two OpenAI members (Sol and Astra). When another provider is turned on, name
 it as a member in the request or in CLAUDE.md.
 
-Before an audit, address outstanding PR comments, fix known issues, and run
+Honor the scope of the request. For a review-only request, report findings
+and scores to the user and stop. Leave files, PRs, and comments untouched.
+
+When fixes are authorized, address outstanding PR comments, fix known issues, and run
 relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
@@ -44,7 +47,7 @@ For a code review, ask each delegate for a score out of 10.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
-If the work ends in a pull request, put the results in the PR description.
+If creating or updating a PR is authorized, put the results in its description.
 Put this section before the model and harness line at the end:
 
 ```markdown
@@ -60,10 +63,10 @@ Rounds: 2
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
+Do not post a comment for this. If a PR update is outside the request,
+put the same results in the final reply only.
 
-If you agree with their recommendations, make the changes and request a fresh
+For authorized fixes, apply the recommendations you agree with and request a fresh
 review after. Continue this process until all delegates are satisfied with the
 outcome.
 

@@ -1,11 +1,11 @@
 ---
 name: codex-computer-use
-description: Drive a browser or desktop app through Codex (`codex exec`) and check its screenshots yourself. Use when you need to see or click through a real UI. Prefer it over Claude's own browser tools.
+description: Use in Claude Code only when the user explicitly asks Codex to drive a browser or desktop app. For ordinary screenshot requests, use the current harness’s browser tools.
 ---
 
 # Codex Computer Use
 
-Codex is better at computer use than Claude. You plan the check and judge the result; Codex does the clicking. Run it straight from Bash, no subagent.
+Plan the check in Claude Code and verify the results yourself. Never invoke this skill from within Codex.
 
 Skip it if tests, `curl`, or reading the code can answer the question.
 

@@ -1,26 +1,35 @@
-# skills
+# Personal skills
 
-Version-controlled skills for [Claude Code](https://claude.com/claude-code) and Codex. Each lives in `<name>/SKILL.md`.
+Personal workflows and experiments for Claude Code and Codex. When a workflow becomes a shared team skill, move it to the team repository and update the local links so there is one copy to maintain.
 
-Installed skills are symlinks into this repo, so editing either path edits the same file. They follow whatever branch is checked out.
-
-## Skills
-
-| skill                       | purpose                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `babysit-pr`                | Watch a PR for bot review findings and CI, fix valid ones, repush, re-review the delta.    |
-| `codex-computer-use`        | Drive a browser or desktop app through Codex, then check its screenshots yourself.         |
-| `council`                   | Request independent reviews from Opus, Sol, and Astra. Apply fixes when requested.         |
-| `delegate`                  | Assign work by model and verify the combined result when delegation is requested.          |
-| `gh-rereview-latest-commit` | Ask Codex to re-review only a PR's latest commit.                                          |
-| `ship`                      | Stop worktree dev servers, open the PR, babysit to clean, merge only when told to.         |
-| `show-me`                   | Bring up this worktree's dev env, signed in, and bring back checked screenshots.           |
+| Skill | Where to install | Purpose |
+| --- | --- | --- |
+| `council` | Claude Code and Codex | Request independent reviews from Opus, Sol and Astra. |
+| `delegate` | Claude Code and Codex | Assign work by model and verify the combined result. |
+| `codex-computer-use` | Claude Code only | Ask the Codex CLI to drive a browser or desktop app. Requires a signed-in Codex CLI. |
 
 ## Install
 
+Run from the repository root. These links follow the checked-out branch. If a link already exists, check its destination before replacing it.
+
 ```sh
-ln -s "$PWD/<name>" ~/.claude/skills/<name>
-ln -s "$PWD/<name>" ~/.codex/skills/<name>
+mkdir -p "$HOME/.claude/skills" "$HOME/.codex/skills"
+for skill in council delegate; do
+  for harness in .claude .codex; do
+    target="$HOME/$harness/skills/$skill"
+    if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+      ln -s "$PWD/$skill" "$target"
+    fi
+  done
+done
+target="$HOME/.claude/skills/codex-computer-use"
+if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+  ln -s "$PWD/codex-computer-use" "$target"
+fi
 ```
 
-Verify with `head -3 ~/.claude/skills/<name>/SKILL.md`. The skill shows up on the next session.
+Start a new session to pick up the skills.
+
+## Upgrading
+
+Before pulling the cleanup, check for links to `ship`, `show-me`, `babysit-pr` and `gh-rereview-latest-commit` in both skills directories. Repoint those links to your shared checkout or remove the links if you no longer use those skills. Existing links to the removed folders will break.

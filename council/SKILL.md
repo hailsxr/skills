@@ -68,10 +68,10 @@ put the same results in the final reply only.
 
 For authorized fixes, apply the recommendations you agree with and request a fresh
 review after. Continue this process until all delegates are satisfied with the
-outcome, up to 10 rounds in total.
-
-If round 10 ends with a delegate still unsatisfied, stop there. Report the open
-findings and your view on each, and let the user decide what happens next.
+outcome, or a round turns up only nits. Report leftover nits instead of starting
+another round for them.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+keep scope limited. Add tests or helpers only when they address a real problem,
+never to chase nits or a higher score. If review changes start to grow the diff
+meaningfully, stop immediately and check with the user.
